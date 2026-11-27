@@ -323,6 +323,7 @@ export interface Advice { kind: "claim" | "flip" | "restore" | "threat" | "growt
 
 /** Le mosse migliori e le minacce del momento per il giocatore. */
 export function advise(g: Game, data: MapData): Advice[] {
+  if (g.over) return []; // a partita finita non c'è più niente da consigliare
   const tiles = T(data), me = g.cities.find(c => c.human)!;
   const wonderCells = new Map(data.wonders.map(w => [w.cell, w.name]));
   const out: Advice[] = [];
@@ -367,8 +368,8 @@ export function advise(g: Game, data: MapData): Advice[] {
   const restoreCands = [...g.owner].filter(([h, o]) => o === me.istat && tiles.get(h)!.masserie?.length && !g.restored.has(h))
     .map(([h]) => h).sort((a, b) => (threats.some(t => t.h === b) ? 1 : 0) - (threats.some(t => t.h === a) ? 1 : 0));
   if (restoreCands.length) {
-    const r = claimOptions(g, data, me, restoreCands[0]).find(x => x.kind === "restore")!;
-    out.push({ kind: "restore", h: restoreCands[0],
+    const r = claimOptions(g, data, me, restoreCands[0]).find(x => x.kind === "restore");
+    if (r) out.push({ kind: "restore", h: restoreCands[0],
       text: `Fortifica ${name(restoreCands[0])}${threats.some(t => t.h === restoreCands[0]) ? ": è minacciata" : ""} (+3 prestigio, quasi intoccabile).`,
       cost: `⚙${r.cost}${me.prod >= r.cost ? "" : ` (hai ${me.prod})`}` });
   }

@@ -97,6 +97,7 @@ function resume(raw: any) {
   $("modal").hidden = true;
   const me = humanOf(game), w = world.byH.get(me.cell)!;
   refreshGame(); flyTo(w.t.lat, w.t.lon, 9); select(w);
+  if (game.over) showResults();
 }
 function download() {
   if (!game) return;
@@ -108,8 +109,14 @@ function download() {
 }
 
 /** Fine turno con resoconto: cosa è cambiato per il giocatore. */
+function showResults() {
+  if (!game) return;
+  $("modal").innerHTML = endHtml(game, data); $("modal").hidden = false;
+}
+
 function doEndTurn() {
-  if (!game || game.over) return;
+  if (!game) return;
+  if (game.over) return showResults(); // partita finita: mostra di nuovo i risultati
   const me = humanOf(game);
   const before = new Map([...game.owner].filter(([, o]) => o === me.istat));
   const rankFrom = ranking(game).findIndex(x => x.c.human) + 1;
@@ -135,7 +142,7 @@ function doEndTurn() {
   const rankTo = ranking(game).findIndex(x => x.c.human) + 1;
   refreshGame();
   showReport({ from, to: turnLabel(game.turn), lines, rankFrom, rankTo });
-  if (game.over) { $("modal").innerHTML = endHtml(game, data); $("modal").hidden = false; }
+  if (game.over) showResults();
 }
 let reportTimer = 0;
 function showReport(r: TurnReport) {
@@ -182,6 +189,7 @@ $("modal").addEventListener("change", async e => {
 $("hud").addEventListener("click", e => {
   const el = e.target as HTMLElement;
   if (el.closest("[data-end]")) doEndTurn();
+  if (el.closest("[data-results]")) showResults();
   if (el.closest("[data-restart]")) openChoose();
   if (el.closest("[data-rank]") && game) { $("modal").innerHTML = rankingHtml(game, data); $("modal").hidden = false; }
   if (el.closest("[data-advice]") && game) { $("modal").innerHTML = adviceHtml(advise(game, data)); $("modal").hidden = false; }
@@ -198,7 +206,7 @@ panel.addEventListener("click", e => {
   if (a && apply(game, data, humanOf(game), a)) refreshGame();
 });
 addEventListener("keydown", e => {
-  if (e.key === "Enter" && game && !game.over && $("modal").hidden && !(e.target as HTMLElement).closest("textarea")) doEndTurn();
+  if (e.key === "Enter" && game && $("modal").hidden && !(e.target as HTMLElement).closest("textarea")) doEndTurn();
 });
 
 function pick(sx: number, sy: number): WTile | null {

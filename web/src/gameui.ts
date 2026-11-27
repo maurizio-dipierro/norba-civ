@@ -43,7 +43,7 @@ export function chooseHtml(data: MapData, label: (istat: string) => string, resu
 export function hudHtml(g: Game, data: MapData) {
   const c = humanOf(g), y = previewYield(g, data, c);
   const net = y.food - 2 * c.pop;
-  return `<div class="hud-turn"><b>${turnLabel(g.turn)}</b><small>turno ${Math.min(g.turn + 1, MAX_TURNS)}/${MAX_TURNS}</small></div>
+  return `<div class="hud-turn"><b>${g.over ? "Partita finita" : turnLabel(g.turn)}</b><small>${g.over ? `${MAX_TURNS} turni giocati` : `turno ${Math.min(g.turn + 1, MAX_TURNS)}/${MAX_TURNS}`}</small></div>
     <div class="hud-res" style="--c:${c.color}">
       <span title="Cibo accumulato / necessario per crescere (variazione a fine stagione)">🌾 ${c.food}/${growthNeed(c.pop)} <em>${net >= 0 ? "+" : ""}${net}</em></span>
       <span title="Produzione">⚙️ ${c.prod} <em>+${y.prod}</em></span>
@@ -55,7 +55,7 @@ export function hudHtml(g: Game, data: MapData) {
       <button data-advice title="Consigliere: mosse migliori e minacce">💡</button>
       <button data-save title="Scarica il salvataggio">💾</button>
     </div>
-    ${g.over ? `<button data-restart>Nuova partita</button>` : `<button data-end>Fine turno ▸</button>`}`;
+    ${g.over ? `<button data-results>🏁 Risultati</button>` : `<button data-end>Fine turno ▸</button>`}`;
 }
 
 export function scoreHtml(g: Game, data: MapData) {
