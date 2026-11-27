@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Norba Civ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <canvas id="map"></canvas>
+  <header>
+    <div class="brand"><h1>Norba Civ</h1><span>Conversano e comuni confinanti · dati reali</span></div>
+    <button id="play">▶ Gioca</button>
+    <nav id="civs"></nav>
+  </header>
+  <aside id="lenses" aria-label="Lenti"></aside>
+  <div id="legend"></div>
+  <section id="panel" aria-live="polite"></section>
+  <div id="hud" hidden></div>
+  <div id="report" hidden></div>
+  <aside id="log" hidden></aside>
+  <div id="modal" hidden></div>
+  <footer>Dati: © OpenStreetMap (ODbL) · Copernicus DEM GLO-30 · ESA WorldCover 2021 (CC-BY 4.0) · Wikidata/ISTAT</footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
