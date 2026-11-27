@@ -1,0 +1,13 @@
+[project]
+name = "norba-civ"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "h3>=4",
+    "shapely>=2",
+    "rasterio",
+    "numpy",
+    "requests",
+    "pyproj",
+    "pyshp>=3.1.9",
+]

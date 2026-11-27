@@ -1,0 +1,10 @@
+# dati grezzi scaricati dalla pipeline (centinaia di MB): si rigenerano con `uv run python -m pipeline.fetch`
+data/raw/
+.venv/
+__pycache__/
+web/node_modules/
+web/dist/
+# copie di lavoro e salvataggi personali
+backup/
+web-v2/
+partita-*.json
